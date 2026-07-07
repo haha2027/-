@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>紫微斗數命盤 · 十二宮詳批</title>
+<style>
+  :root{
+    --ink:#1c1a17;
+    --paper:#ece4d3;
+    --paper-dark:#ddd2b8;
+    --cinnabar:#a8341f;
+    --gold:#9c7a32;
+    --jade:#3c5a4a;
+    --line:#c9bb98;
+    --purple:#5b3a8e;
+    --red:#a8341f;
+    --blue:#2e5a7a;
+    --slate:#6b6455;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--paper);
+    background-image:
+      radial-gradient(circle at 10% 10%, rgba(156,122,50,0.08), transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(60,90,74,0.08), transparent 40%);
+    color:var(--ink);
+    font-family: "Noto Serif TC","Songti TC", serif;
+    line-height:1.5;
+  }
+  .wrap{max-width:1040px; margin:0 auto; padding:28px 16px 60px;}
+  header{text-align:center; margin-bottom:26px;}
+  header .eyebrow{letter-spacing:0.4em; font-size:12px; color:var(--gold); text-transform:uppercase;}
+  header h1{font-size:34px; margin:6px 0 4px; font-weight:700; letter-spacing:0.1em;}
+  header .sub{color:#5a5346; font-size:13px;}
+
+  .card{
+    background:rgba(255,253,246,0.55);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:20px;
+    margin-bottom:20px;
+  }
+  .form-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:14px; align-items:end;}
+  label{display:block; font-size:12px; color:#5a5346; margin-bottom:5px; letter-spacing:0.05em;}
+  input,select{
+    width:100%; padding:9px 10px; font-family:inherit; font-size:14px;
+    border:1px solid var(--line); background:#fffdf7; color:var(--ink); border-radius:1px;
+  }
+  input:focus,select:focus{outline:2px solid var(--gold); outline-offset:1px;}
+  input[type="date"],input[type="time"]{
+    color-scheme: light;
+  }
+  .gender-toggle{display:flex; gap:8px;}
+  .gender-toggle button{flex:1; padding:9px; border:1px solid var(--line); background:#fffdf7; cursor:pointer; font-family:inherit; font-size:14px; color:var(--ink);}
+  .gender-toggle button.active{background:var(--cinnabar); color:#fff5e8; border-color:var(--cinnabar);}
+  .btn-primary{background:var(--cinnabar); color:#fff5e8; border:none; padding:10px 22px; font-family:inherit; font-size:15px; letter-spacing:0.08em; cursor:pointer; border-radius:1px;}
+  .btn-primary:hover{background:#8e2c1a;}
+  .section-title{font-size:13px; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin:0 0 14px; display:flex; align-items:center; gap:10px;}
+  .section-title::after{content:""; flex:1; height:1px; background:var(--line);}
+
+  /* ==== 大限 / 流年 strips ==== */
+  .luck-strip{display:flex; overflow-x:auto; gap:1px; background:var(--line); border:1px solid var(--line); margin-bottom:10px;}
+  .luck-cell{min-width:80px; background:#fffdf7; padding:8px 6px; text-align:center; cursor:pointer; border-bottom:3px solid transparent; flex-shrink:0;}
+  .luck-cell.active{border-bottom-color:var(--cinnabar); background:#fff8ec;}
+  .luck-cell .age{font-size:11px; color:#8a7f68;}
+  .luck-cell .gz2{font-size:15px; font-weight:700; margin:2px 0; color:var(--jade);}
+  .liunian-strip{display:flex; overflow-x:auto; gap:1px; background:var(--line); border:1px solid var(--line);}
+  .liunian-cell{min-width:64px; background:#fffdf7; padding:7px 4px; text-align:center; cursor:pointer; border-bottom:3px solid transparent; flex-shrink:0; font-size:12px;}
+  .liunian-cell.active{border-bottom-color:var(--jade); background:#fff8ec;}
+  .liunian-cell .yr{font-size:11px; color:#8a7f68;}
+  .liunian-cell .gz3{font-weight:700; color:var(--jade);}
+  .strip-label{font-size:11.5px; color:#8a7f68; margin:2px 0 6px;}
+
+  /* ==== chart grid ==== */
+  .chart-outer{position:relative; max-width:720px; margin:0 auto;}
+  .chart-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:repeat(4,1fr);
+    gap:3px; background:var(--line); border:1px solid var(--line); aspect-ratio:1/1;
+    position:relative;
+  }
+  .palace{
+    background:#fffdf7; padding:4px; cursor:pointer; position:relative;
+    overflow:visible; transition:background .15s;
+    font-size:11.5px; z-index:1;
+  }
+  .palace:hover{background:#fff8ec;}
+  .palace.selected{background:#fbeed8; box-shadow:inset 0 0 0 2px var(--cinnabar);}
+  .palace.sanfang{background:#f6ecd6;}
+  .palace .branch-tag{position:absolute; top:3px; left:5px; font-size:10px; font-weight:700; color:#9c907a; z-index:2;}
+  /* 星曜區：置於宮位右上角，由右至左排列（主星→六吉→六煞→小星） */
+  .palace .stars{
+    position:absolute; top:2px; right:3px; left:22px;
+    display:flex; flex-direction:row-reverse; flex-wrap:wrap;
+    justify-content:flex-start; align-content:flex-start;
+    gap:1px 4px;
+  }
+  .star{display:flex; flex-direction:column; align-items:center; font-size:12px; font-weight:700; line-height:1.05;}
+  .star.main{color:var(--purple);}
+  .star.lucky{color:var(--blue);}
+  .star.sha{color:var(--blue);}
+  .star.minor{color:var(--slate);}
+  .star .star-name{writing-mode:vertical-rl; text-orientation:upright; letter-spacing:1px;}
+  .star .bright{font-size:8.5px; font-weight:400; color:#8a7f68; writing-mode:vertical-rl; text-orientation:upright;}
+  .star .sihua-row{display:flex; flex-direction:row; justify-content:center; gap:1px; margin-top:2px;}
+  .star .sihua-flag{font-size:8px; font-weight:700; line-height:1.3; color:#fff; background:var(--cinnabar); border-radius:50%; width:11px; height:11px; display:inline-flex; align-items:center; justify-content:center;}
+  .star .sihua-flag.k-quan{background:#7a4fae;}
+  .star .sihua-flag.k-ke{background:var(--gold);}
+  .star .sihua-flag.k-ji{background:#3a352c;}
+  .star .sihua-flag.k-dynamic{background:#2f8f4e;}
+  /* 宮位名稱：置於左下角 */
+  .palace .plabels{position:absolute; left:5px; bottom:3px; display:flex; flex-direction:column; align-items:flex-start; gap:0; font-size:9px; line-height:1.25; z-index:2;}
+  .palace .plabels .natal{color:var(--cinnabar); font-weight:700; font-size:12px;}
+  .palace .plabels .daxian{color:var(--jade);}
+  .palace .plabels .liunian{color:#8a5a1d;}
+  .palace .body-tag{position:absolute; bottom:3px; right:3px; font-size:9px; color:var(--gold); border:1px solid var(--gold); padding:0 3px; border-radius:2px; z-index:2;}
+
+  .center-info{
+    grid-column:2 / span 2; grid-row:2 / span 2; background:#fffdf7;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    padding:14px; position:relative;
+  }
+  .center-info .default{font-size:12.5px; color:#5a5346; line-height:1.9;}
+  .center-info .default b{color:var(--ink); font-size:14px;}
+  .center-info .bazi-line{font-size:20px; letter-spacing:0.15em; margin:6px 0; color:var(--jade); writing-mode:horizontal-tb;}
+  .center-info .detail{font-size:12.5px; color:#3a352c; text-align:left; line-height:1.85; max-height:100%; overflow-y:auto; padding-right:4px;}
+  .center-info .detail h4{margin:0 0 6px; font-size:14.5px; color:var(--cinnabar); letter-spacing:0.05em;}
+  .center-info .detail .meta{font-size:11px; color:#8a7f68; margin-bottom:8px;}
+  .center-info .detail p{margin:0 0 8px;}
+  .center-info .detail .tagline{display:inline-block; font-size:10.5px; padding:1px 7px; border-radius:9px; background:var(--jade); color:#fff; margin:0 4px 6px 0;}
+
+  #sanfangSvg{position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;}
+  #sanfangSvg line{stroke:var(--cinnabar); stroke-width:1.4; stroke-dasharray:4 3; opacity:0.75;}
+
+  .disclaimer{font-size:11.5px; color:#8a7f68; text-align:center; margin-top:24px; line-height:1.7;}
+
+  @media (max-width:640px){
+    header h1{font-size:26px;}
+    .palace{font-size:10px;}
+    .star{font-size:11px;}
+    .center-info .default{font-size:11px;}
+    .center-info .detail{font-size:11.5px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">紫微斗數 · Zi Wei Dou Shu</div>
+    <h1>紫微斗數命盤</h1>
+    <div class="sub">輸入出生年月日時（西曆），自動換算農曆並排出十二宮、大限與流年</div>
+  </header>
+
+  <div class="card">
+    <div class="section-title">出生資料</div>
+    <div class="form-grid">
+      <div>
+        <label>出生日期（西曆）</label>
+        <input type="date" id="fDate" value="1994-06-27" min="1901-01-01" max="2100-12-31">
+      </div>
+      <div>
+        <label>出生時間（24 小時制）</label>
+        <div style="display:flex; gap:6px;">
+          <select id="fHour" style="flex:1;"></select>
+          <select id="fMinute" style="flex:1;"></select>
+        </div>
+      </div>
+      <div>
+        <label>性別</label>
+        <div class="gender-toggle">
+          <button type="button" id="genM" data-g="M">男</button>
+          <button type="button" id="genF" class="active" data-g="F">女</button>
+        </div>
+      </div>
+      <div>
+        <button class="btn-primary" id="calcBtn" style="width:100%;">排盤 Generate Chart</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="results"></div>
+
+  <div class="disclaimer">
+    本命盤採用簡化之定紫微訣、廟旺平陷及四化演算法排出，星曜強弱表為教學用簡化版本，解釋文字為系統依星曜組合自動生成，僅供娛樂與自我參考，並非精準命理斷語，請勿作為人生重大決策之唯一依據。
+  </div>
+</div>
+
+<script>
+/* ===================== 共用工具 ===================== */
+function mod(n,m){ return ((n%m)+m)%m; }
+const STEMS=["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+const BRANCHES=["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+const STEM_YINYANG=[0,1,0,1,0,1,0,1,0,1]; // 0陽 1陰
+
+/* ===================== 農曆轉換 (1900-2100) ===================== */
+const lunarInfo=[
+0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,
+0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,
+0x04970,0x0a4b0,0x0b4b5,0x06a50,0x06d40,0x1ab54,0x02b60,0x09570,0x052f2,0x04970,
+0x06566,0x0d4a0,0x0ea50,0x06e95,0x05ad0,0x02b60,0x186e3,0x092e0,0x1c8d7,0x0c950,
+0x0d4a0,0x1d8a6,0x0b550,0x056a0,0x1a5b4,0x025d0,0x092d0,0x0d2b2,0x0a950,0x0b557,
+0x06ca0,0x0b550,0x15355,0x04da0,0x0a5b0,0x14573,0x052b0,0x0a9a8,0x0e950,0x06aa0,
+0x0aea6,0x0ab50,0x04b60,0x0aae4,0x0a570,0x05260,0x0f263,0x0d950,0x05b57,0x056a0,
+0x096d0,0x04dd5,0x04ad0,0x0a4d0,0x0d4d4,0x0d250,0x0d558,0x0b540,0x0b5a0,0x195a6,
+0x095b0,0x049b0,0x0a974,0x0a4b0,0x0b27a,0x06a50,0x06d40,0x0af46,0x0ab60,0x09570,
+0x04af5,0x04970,0x064b0,0x074a3,0x0ea50,0x06b58,0x055c0,0x0ab60,0x096d5,0x092e0,
+0x0c960,0x0d954,0x0d4a0,0x0da50,0x07552,0x056a0,0x0abb7,0x025d0,0x092d0,0x0cab5,
+0x0a950,0x0b4a0,0x0baa4,0x0ad50,0x055d9,0x04ba0,0x0a5b0,0x15176,0x052b0,0x0a930,
+0x07954,0x06aa0,0x0ad50,0x05b52,0x04b60,0x0a6e6,0x0a4e0,0x0d260,0x0ea65,0x0d530,
+0x05aa0,0x076a3,0x096d0,0x04afb,0x04ad0,0x0a4d0,0x1d0b6,0x0d250,0x0d520,0x0dd45,
+0x0b5a0,0x056d0,0x055b2,0x049b0,0x0a577,0x0a4b0,0x0aa50,0x1b255,0x06d20,0x0ada0,
+0x14b63,0x09370,0x049f8,0x04970,0x064b0,0x168a6,0x0ea50,0x06b20,0x1a6c4,0x0aae0,
+0x0a2e0,0x0d2e3,0x0c960,0x0d557,0x0d4a0,0x0da50,0x05d55,0x056a0,0x0a6d0,0x055d4,
+0x052d0,0x0a9b8,0x0a950,0x0b4a0,0x0b6a6,0x0ad50,0x055a0,0x0aba4,0x0a5b0,0x052b0,
+0x0b273,0x06930,0x07337,0x06aa0,0x0ad50,0x14b55,0x04b60,0x0a570,0x054e4,0x0d160,
+0x0e968,0x0d520,0x0daa0,0x16aa6,0x056d0,0x04ae0,0x0a9d4,0x0a2d0,0x0d150,0x0f252,
+0x0d520
+];
+function leapMonth(y){ return lunarInfo[y-1900] & 0xf; }
+function leapDays(y){ if(leapMonth(y)){ return (lunarInfo[y-1900] & 0x10000)?30:29; } return 0; }
+function monthDays(y,m){ if(m>12||m<1) return -1; return (lunarInfo[y-1900] & (0x10000>>m))?30:29; }
+function lYearDays(y){ let sum=348; for(let i=0x8000;i>0x8;i>>=1){ sum += (lunarInfo[y-1900]&i)?1:0; } return sum+leapDays(y); }
+function solar2lunar(y,m,d){
+  const baseDate = Date.UTC(1900,0,31);
+  const objDate = Date.UTC(y,m-1,d);
+  let offset = Math.round((objDate-baseDate)/86400000);
+  let lunarYear=1900, daysOfYear=0;
+  for(lunarYear=1900; lunarYear<2101 && offset>0; lunarYear++){
+    daysOfYear = lYearDays(lunarYear);
+    offset -= daysOfYear;
+  }
+  if(offset<0){ offset += daysOfYear; lunarYear--; }
+  const leap = leapMonth(lunarYear);
+  let isLeapMonth=false, lunarMonth=1, daysOfMonth=0;
+  for(lunarMonth=1; lunarMonth<15 && offset>0; lunarMonth++){
+    if(leap>0 && lunarMonth===(leap+1) && !isLeapMonth){
+      --lunarMonth; isLeapMonth=true; daysOfMonth=leapDays(lunarYear);
+    } else {
+      daysOfMonth=monthDays(lunarYear,lunarMonth);
+    }
+    offset -= daysOfMonth;
+    if(isLeapMonth && lunarMonth===(leap+1)) isLeapMonth=false;
+  }
+  if(offset===0 && leap>0 && lunarMonth===leap+1){
+    if(isLeapMonth){ isLeapMonth=false; } else { isLeapMonth=true; --lunarMonth; }
+  }
+  if(offset<0){ offset+=daysOfMonth; --lunarMonth; }
+  const lunarDay = offset+1;
+  return {lYear:lunarYear, lMonth:Math.min(lunarMonth,12), lDay:lunarDay, isLeap:isLeapMonth};
+}
+
+/* ===================== 紫微斗數排盤引擎 ===================== */
+const YIN_START_MAP={0:2,5:2,1:4,6:4,2:6,7:6,3:8,8:8,4:0,9:0}; // 五虎遁
+function getYearStem(y){ return mod(y-4,10); }
+function getYearBranch(y){ return mod(y-4,12); }
+function palaceStem(yearStem, branchIndex){
+  const yinStart = YIN_START_MAP[yearStem];
+  const offset = mod(branchIndex-2,12);
+  return mod(yinStart+offset,10);
+}
+function getMingShenPalace(lunarMonth, hourBranch){
+  const monthPalace = mod(2+(lunarMonth-1),12);
+  const ming = mod(monthPalace-hourBranch,12);
+  const shen = mod(monthPalace+hourBranch,12);
+  return {ming, shen, monthPalace};
+}
+const JIAZI_NAYIN=[
+["甲子","乙丑",4],["丙寅","丁卯",6],["戊辰","己巳",3],["庚午","辛未",5],["壬申","癸酉",4],
+["甲戌","乙亥",6],["丙子","丁丑",2],["戊寅","己卯",5],["庚辰","辛巳",4],["壬午","癸未",3],
+["甲申","乙酉",2],["丙戌","丁亥",5],["戊子","己丑",6],["庚寅","辛卯",3],["壬辰","癸巳",2],
+["甲午","乙未",4],["丙申","丁酉",6],["戊戌","己亥",3],["庚子","辛丑",5],["壬寅","癸卯",4],
+["甲辰","乙巳",6],["丙午","丁未",2],["戊申","己酉",5],["庚戌","辛亥",4],["壬子","癸丑",3],
+["甲寅","乙卯",2],["丙辰","丁巳",5],["戊午","己未",6],["庚申","辛酉",3],["壬戌","癸亥",2]
+];
+const NAYIN_LOOKUP={};
+JIAZI_NAYIN.forEach(row=>{
+  const [gz1,gz2,ju]=row;
+  [gz1,gz2].forEach(gz=>{
+    const s=STEMS.indexOf(gz[0]), b=BRANCHES.indexOf(gz[1]);
+    NAYIN_LOOKUP[s+"_"+b]=ju;
+  });
+});
+function getJu(mingStem,mingBranch){ return NAYIN_LOOKUP[mingStem+"_"+mingBranch]; }
+function getZiweiBranch(lunarDay, ju){
+  const tmp = lunarDay % ju;
+  let idx;
+  if(tmp===0){ idx = lunarDay/ju - 1; }
+  else{
+    const up = ju - tmp;
+    const dayIndex = Math.ceil(lunarDay/ju)-1;
+    idx = (up%2===0) ? dayIndex+up : dayIndex-up;
+  }
+  return mod(idx+2,12);
+}
+const JU_NAME={2:"水二局",3:"木三局",4:"金四局",5:"土五局",6:"火六局"};
+
+function buildStars(lunarMonth, lunarDay, hourBranchIdx, yearStem, yearBranch){
+  const {ming, shen, monthPalace} = getMingShenPalace(lunarMonth, hourBranchIdx);
+  const mingStem = palaceStem(yearStem, ming);
+  const ju = getJu(mingStem, ming);
+  const ziwei = getZiweiBranch(lunarDay, ju);
+  const tianfu = mod(4-ziwei,12);
+
+  const stars = {}; // name -> branchIdx
+  stars["紫微"]=ziwei;
+  stars["天機"]=mod(ziwei-1,12);
+  stars["太陽"]=mod(ziwei-3,12);
+  stars["武曲"]=mod(ziwei-4,12);
+  stars["天同"]=mod(ziwei-5,12);
+  stars["廉貞"]=mod(ziwei-8,12);
+  stars["天府"]=tianfu;
+  stars["太陰"]=mod(tianfu+1,12);
+  stars["貪狼"]=mod(tianfu+2,12);
+  stars["巨門"]=mod(tianfu+3,12);
+  stars["天相"]=mod(tianfu+4,12);
+  stars["天梁"]=mod(tianfu+5,12);
+  stars["七殺"]=mod(tianfu+6,12);
+  stars["破軍"]=mod(tianfu+10,12);
+
+  stars["文昌"]=mod(10-hourBranchIdx,12);
+  stars["文曲"]=mod(4+hourBranchIdx,12);
+  stars["左輔"]=mod(4+(lunarMonth-1),12);
+  stars["右弼"]=mod(10-(lunarMonth-1),12);
+  const kuiyueTable={0:[1,7],4:[1,7],6:[1,7], 1:[0,8],5:[0,8], 2:[11,9],3:[11,9], 8:[3,5],9:[3,5], 7:[2,6]};
+  const [tiankui,tianyue]=kuiyueTable[yearStem];
+  stars["天魁"]=tiankui; stars["天鉞"]=tianyue;
+
+  const lucunTable={0:2,1:3,2:5,3:6,4:5,5:6,6:8,7:9,8:11,9:0};
+  const lucun=lucunTable[yearStem];
+  stars["祿存"]=lucun;
+  stars["擎羊"]=mod(lucun+1,12);
+  stars["陀羅"]=mod(lucun-1,12);
+
+  let huoStart,lingStart;
+  if([2,6,10].includes(yearBranch)){ huoStart=1; lingStart=3; }
+  else if([8,0,4].includes(yearBranch)){ huoStart=2; lingStart=10; }
+  else if([5,9,1].includes(yearBranch)){ huoStart=3; lingStart=10; }
+  else { huoStart=9; lingStart=10; }
+  stars["火星"]=mod(huoStart+hourBranchIdx,12);
+  stars["鈴星"]=mod(lingStart+hourBranchIdx,12);
+
+  stars["地劫"]=mod(11+hourBranchIdx,12);
+  stars["地空"]=mod(11-hourBranchIdx,12);
+
+  const tianmaTable={2:8,6:8,10:8, 8:2,0:2,4:2, 5:11,9:11,1:11, 11:5,3:5,7:5};
+  stars["天馬"]=tianmaTable[yearBranch];
+
+  stars["華蓋"]=getHuagai(yearBranch);
+
+  // 紅鸞：卯上起子逆數，數到當生太歲支；天喜：紅鸞對宮
+  stars["紅鸞"]=mod(3-yearBranch,12);
+  stars["天喜"]=mod(stars["紅鸞"]+6,12);
+
+  // 咸池：子辰申年在酉，丑巳酉年在午，寅午戌年在卯，卯未亥年在子
+  const XIANCHI_TABLE={0:9,4:9,8:9, 1:6,5:6,9:6, 2:3,6:3,10:3, 3:0,7:0,11:0};
+  stars["咸池"]=XIANCHI_TABLE[yearBranch];
+
+  // 天姚：丑宮起正月，順數到生月
+  stars["天姚"]=mod(1+(lunarMonth-1),12);
+
+  // 陰煞：正七月寅，二八月子，三九月戌，四十月申，五十一月午，六十二月辰
+  const YINSHA_SEQ=[2,0,10,8,6,4];
+  stars["陰煞"]=YINSHA_SEQ[mod(lunarMonth-1,6)];
+
+  // 封誥（誥命）：寅宮起子時，順數到生時
+  stars["封誥"]=mod(2+hourBranchIdx,12);
+
+  return {ming, shen, ju, ziwei, tianfu, stars, mingStem, monthPalace};
+}
+
+const SIHUA={
+  0:{lu:"廉貞",quan:"破軍",ke:"武曲",ji:"太陽"},
+  1:{lu:"天機",quan:"天梁",ke:"紫微",ji:"太陰"},
+  2:{lu:"天同",quan:"天機",ke:"文昌",ji:"廉貞"},
+  3:{lu:"太陰",quan:"天同",ke:"天機",ji:"巨門"},
+  4:{lu:"貪狼",quan:"太陰",ke:"右弼",ji:"天機"},
+  5:{lu:"武曲",quan:"貪狼",ke:"天梁",ji:"文曲"},
+  6:{lu:"太陽",quan:"武曲",ke:"太陰",ji:"天同"},
+  7:{lu:"巨門",quan:"太陽",ke:"文曲",ji:"文昌"},
+  8:{lu:"天梁",quan:"紫微",ke:"左輔",ji:"武曲"},
+  9:{lu:"破軍",quan:"巨門",ke:"太陰",ji:"貪狼"},
+};
+
+const MAIN_STARS=["紫微","天機","太陽","武曲","天同","廉貞","天府","太陰","貪狼","巨門","天相","天梁","七殺","破軍"];
+const LUCKY_STARS=["左輔","右弼","天魁","天鉞","文昌","文曲"];
+const SHA_STARS=["擎羊","陀羅","火星","鈴星","地空","地劫"];
+const MINOR_STARS=["天馬","天喜","紅鸞","華蓋","天姚","咸池","陰煞","官符","封誥"];
+
+/* ===== 廟旺平陷簡化表（教學簡化版，4級） ===== */
+const LV=["陷","平","旺","廟"];
+function mkTable(mapObj){ // mapObj: branchIdx(0-11)->level(0-3), 未列出者預設為1(平)
+  const arr=new Array(12).fill(1);
+  Object.keys(mapObj).forEach(k=>arr[k]=mapObj[k]);
+  return arr;
+}
+/* 廟旺利陷表：依《紫微斗數全書》甲級星廟旺利陷表整理，
+   得地／利益／平和／不得地 四級合併為簡化版之「平」 */
+const BRIGHT_TABLE={
+  "紫微": [1,3,2,2,1,2,3,3,2,2,1,2],
+  "天機": [3,0,1,2,1,1,3,0,1,2,1,1],
+  "太陽": [0,1,2,3,2,2,2,1,1,1,1,0],
+  "武曲": [2,3,1,1,3,1,2,3,1,1,3,1],
+  "天同": [2,1,1,1,1,3,0,1,2,1,1,3],
+  "廉貞": [1,1,3,1,1,0,1,1,3,1,1,0],
+  "天府": [3,3,3,1,3,1,2,3,1,2,3,1],
+  "太陰": [3,3,2,0,0,0,1,1,1,2,2,3],
+  "貪狼": [2,3,1,1,3,0,2,3,1,1,3,0],
+  "巨門": [2,1,3,3,0,2,2,1,3,3,0,2],
+  "天相": [3,3,3,0,1,1,3,1,3,0,1,1],
+  "天梁": [3,2,3,3,3,0,3,2,0,1,3,0],
+  "七殺": [2,3,3,2,3,1,2,3,3,2,3,1],
+  "破軍": [3,2,1,0,2,1,3,2,1,0,2,1],
+};
+/* 六吉六煞及祿存廟旺表（文昌文曲擎羊陀羅火星鈴星有完整廟旺表；
+   天魁天鉞左輔右弼傳統上不落陷、均以「旺」表示；祿存所在之六陽支恆為廟） */
+const AUX_BRIGHT_TABLE={
+  "文昌": [1,3,0,1,1,3,0,1,1,3,0,1],
+  "文曲": [1,3,1,2,1,3,0,2,1,3,0,2],
+  "擎羊": [0,3,1,0,3,1,0,3,1,0,3,1],
+  "陀羅": [1,3,0,1,3,0,1,3,0,1,3,0],
+  "火星": [0,1,3,1,0,1,3,1,0,1,3,1],
+  "鈴星": [0,1,3,1,0,1,3,1,0,1,3,1],
+};
+const FIXED_BRIGHT={ "天魁":2, "天鉞":2, "左輔":2, "右弼":2, "祿存":3 };
+function getBright(star,branchIdx){
+  if(BRIGHT_TABLE[star]) return LV[BRIGHT_TABLE[star][branchIdx]];
+  if(AUX_BRIGHT_TABLE[star]) return LV[AUX_BRIGHT_TABLE[star][branchIdx]];
+  if(FIXED_BRIGHT[star]!==undefined) return LV[FIXED_BRIGHT[star]];
+  return null;
+}
+
+/* 華蓋（乙級小星）：依生年支三合局取四墓庫之一，寅午戌見戌、申子辰見辰、巳酉丑見丑、亥卯未見未 */
+const HUAGAI_TABLE={2:10,6:10,10:10, 8:4,0:4,4:4, 5:1,9:1,1:1, 11:7,3:7,7:7};
+function getHuagai(yearBranch){ return HUAGAI_TABLE[yearBranch]; }
+
+/* ===================== 十二宮 ===================== */
+const PALACE_TYPES=["命宮","兄弟宮","夫妻宮","子女宮","財帛宮","疾厄宮","遷移宮","交友宮","官祿宮","田宅宮","福德宮","父母宮"];
+const PALACE_TYPES_SHORT=["命","兄弟","夫妻","子女","財帛","疾厄","遷移","交友","官祿","田宅","福德","父母"];
+
+/* ===================== 星曜特質字典 ===================== */
+const STAR_TRAIT={
+  "紫微":"帝王之星，自尊心強、氣度恢弘，天生具領導與統御能力，喜掌權、重面子，做事講求氣派格局",
+  "天機":"智多星，聰明機敏、反應快、善謀略規劃，但心思細密、多思多慮，情緒易隨環境波動",
+  "太陽":"光明博愛之星，性格開朗、責任感強、樂於付出，做事光明磊落但性子較急，容易操勞奔波",
+  "武曲":"財星兼將星，個性剛毅果決、意志堅定、重義輕言，行動力強但表達較木訥、略嫌固執",
+  "天同":"福星，性情溫和隨和、重視生活享受、人緣佳，但進取心稍弱，遇事偏向隨遇而安",
+  "廉貞":"次桃花與囚星，個性剛烈果敢、原則性強、重情重義，情緒起伏較大，愛恨分明",
+  "天府":"財庫之星，穩重踏實、包容力強、善於理財與統籌管理，性格保守但值得信賴",
+  "太陰":"財星兼田宅主，心思細膩、溫柔體貼、重視感情與居家生活，內斂含蓄、喜靜不喜動",
+  "貪狼":"桃花與慾望之星，多才多藝、交際手腕靈活、適應力強，慾望與物質追求較強，善變通",
+  "巨門":"暗星口舌之星，口才犀利、善辯機敏、觀察力敏銳，但疑心較重，人生較多口舌是非",
+  "天相":"印星，忠厚老實、重承諾、善於協調輔佐，公正嚴謹，但較依賴他人主見、缺乏主動開創力",
+  "天梁":"蔭星，穩重清高、樂於助人、具長者風範，原則性強、適合顧問監察之責，但略嫌固執保守",
+  "七殺":"將星，剛強果斷、獨立自主、行動力十足，不畏艱難挑戰，個性較衝動，早年較為辛勞奔波",
+  "破軍":"耗星，開創力強、勇於變革冒險、不畏風險，個性叛逆善變，白手起家但破財耗損機會也多"
+};
+const LUCKY_TRAIT={
+  "左輔":"助力貴人，性情敦厚、樂於扶持，主得平輩或部屬相助",
+  "右弼":"暗中貴人，細心體貼、善於協調，主得異性或幕後貴人相助",
+  "天魁":"陽貴人，主得年長者、上位者提攜相助，機遇明顯",
+  "天鉞":"陰貴人，主得女性或年輕人暗中扶持，助力隱而不顯",
+  "文昌":"文星，主聰明好學、文書契約、考運科名，利於學術與文職",
+  "文曲":"文星，主口才辯給、才藝技能、人緣桃花，利於表達與人際"
+};
+const SHA_TRAIT={
+  "擎羊":"刑傷煞星，主性急衝動、易生是非爭執與外傷血光，做事雷厲風行但易樹敵",
+  "陀羅":"是非煞星，主拖延反覆、暗中糾纏，做事容易延宕、內心多鬱結",
+  "火星":"燥烈煞星，主性急火爆、突發狀況多，行事急躁但爆發力強",
+  "鈴星":"陰狠煞星，主性格陰沉、內心壓抑，挫折來得隱晦但殺傷力不小",
+  "地空":"空亡星，主理想化、想法超脫現實，錢財與計畫容易落空",
+  "地劫":"劫財星，主破耗損失，錢財把握不住，宜謹慎理財、忌投機"
+};
+const MINOR_TRAIT={
+  "祿存":"爵祿之星，主財源穩定、衣食無缺，但性格稍嫌保守謹慎",
+  "天馬":"驛動之星，主奔波遷動、變化快速，利出外發展、忌久困一地",
+  "華蓋":"孤高藝術之星，主聰穎有靈性、喜好玄學宗教或藝術文史，性格較孤僻清高，不喜熱鬧應酬",
+  "紅鸞":"正桃花喜慶之星，主姻緣早現、人緣佳、易有喜事臨門，尤利感情婚姻",
+  "天喜":"正桃花喜慶之星，常與紅鸞相隨，主婚喜之事、人緣討喜，個性偏內斂含蓄",
+  "天姚":"桃花星，主風流多情、多才多藝、異性緣佳，惟感情較不專一、易生桃色困擾",
+  "咸池":"桃花敗星，主物慾強、愛享受、異性緣旺盛，感情上較不長久，宜留意情感糾紛",
+  "陰煞":"暗煞小人星，主暗中受阻、遇事多小人是非，宜多防範背後中傷",
+  "官符":"官非口舌星，主易涉訴訟、公家文書或口舌爭端，行事宜謹守法規、避免糾紛",
+  "封誥":"科名貴氣之星，主文書、名譽、貴氣加身，有助考運、聲望與貴人提攜"
+};
+
+/* ===================== 主流程 ===================== */
+let CURRENT=null;
+
+function hourToBranch(h){
+  if(h===23) return 0;
+  return Math.floor((h+1)/2)%12;
+}
+
+/* ===== 精確起運年齡計算（依二十四節氣，壽星天文曆近似公式） =====
+   規則：陽男陰女大限順行（順數至未來的「節」），陰男陽女大限逆行（逆數至過去的「節」）；
+   節氣之間相距天數，三日折一歲，不足三日之零頭以「一日折四個月、一時辰折五日」換算。 */
+const S_TERM_INFO=[0,21208,42467,63836,85337,107014,128867,150921,173149,195551,218072,240693,
+263343,285989,308563,331033,353350,375494,397447,419210,440795,462224,483532,504758];
+function getSolarTermDate(y,n){
+  // n:0=小寒,1=大寒,2=立春...11=夏至,12=小暑... 偶數為「節」，奇數為「氣」
+  const t = 31556925974.7*(y-1900)+S_TERM_INFO[n]*60000 + Date.UTC(1900,0,6,2,5,0);
+  return new Date(t);
+}
+function getDaxianDirection(yearStem, gender){
+  const yang = STEM_YINYANG[yearStem]===0;
+  return (gender==="M" && yang) || (gender==="F" && !yang); // true=順行
+}
+function computeQiyunAge(yy,mo,dd,hh,mm,forward,tzOffsetHours){
+  tzOffsetHours = (tzOffsetHours===undefined)?8:tzOffsetHours; // 預設東八區
+  const birthUTC = new Date(Date.UTC(yy,mo-1,dd,hh,mm,0) - tzOffsetHours*3600*1000);
+  // 蒐集該年前後範圍內所有「節」（偶數索引，涵蓋跨年邊界）
+  const jieList=[];
+  for(let yy2=yy-1; yy2<=yy+1; yy2++){
+    for(let n=0;n<24;n+=2){ jieList.push(getSolarTermDate(yy2,n)); }
+  }
+  jieList.sort((a,b)=>a-b);
+  let prevJie=null, nextJie=null;
+  for(const d of jieList){
+    if(d<=birthUTC) prevJie=d;
+    if(d>birthUTC && !nextJie) nextJie=d;
+  }
+  const distDays = forward ? (nextJie-birthUTC)/86400000 : (birthUTC-prevJie)/86400000;
+  const preciseYears = distDays/3;
+  const wholeYears = Math.floor(preciseYears);
+  const remMonths = Math.round((preciseYears-wholeYears)*12*10)/10;
+  const roundedAge = Math.max(1,Math.round(preciseYears));
+  return {preciseYears, wholeYears, remMonths, roundedAge};
+}
+
+function buildDaxian(mingBranch, startAge, yearStem, gender){
+  const yang = STEM_YINYANG[yearStem]===0;
+  const forward = (gender==="M" && yang) || (gender==="F" && !yang);
+  const cycles=[];
+  for(let i=0;i<12;i++){
+    const branchIdx = forward ? mod(mingBranch+i,12) : mod(mingBranch-i,12);
+    const ageStart = startAge + i*10;
+    cycles.push({branchIdx, ageStart, ageEnd: ageStart+9, seq:i});
+  }
+  return {cycles, forward};
+}
+
+/* 給定某宮做為"限命宮"時，回傳12宮對應的宮位類型陣列(以branchIdx為索引) */
+function relabelFromBranch(startBranch, forward){
+  const map=new Array(12);
+  for(let i=0;i<12;i++){
+    const b = forward ? mod(startBranch+i,12) : mod(startBranch-i,12);
+    // 十二宮命名固定「逆時針」次序（即 branchIndex 遞減方向）；若限盤方向為順行，
+    // 標籤仍依固定相對次序(命,兄弟,夫妻...)但沿限盤自身命宮起「逆時針」排列
+    map[b]=PALACE_TYPES[i];
+  }
+  return map;
+}
+
+function renderChart(){
+  const dateVal = document.getElementById('fDate').value; // "YYYY-MM-DD"
+  const hourVal = document.getElementById('fHour').value; // "00"-"23"
+  const minuteVal = document.getElementById('fMinute').value; // "00"-"59"
+  if(!dateVal){ alert("請選擇出生日期"); return; }
+  const [yy,mo,dd] = dateVal.split('-').map(n=>parseInt(n,10));
+  let hh=12, mm=0;
+  if(hourVal!==""){
+    hh = parseInt(hourVal,10);
+    mm = parseInt(minuteVal,10)||0;
+  }
+  if(!yy||!mo||!dd){ alert("請完整選擇出生年、月、日"); return; }
+  if(isNaN(hh)) hh=12;
+  if(isNaN(mm)) mm=0;
+  if(hh>23) hh=23;
+  if(mm>59) mm=59;
+  const gender=document.querySelector('.gender-toggle button.active').dataset.g;
+
+  const lunar = solar2lunar(yy,mo,dd);
+  const hourBranchIdx = hourToBranch(hh);
+  const yearStem = getYearStem(lunar.lYear);
+  const yearBranch = getYearBranch(lunar.lYear);
+  const built = buildStars(lunar.lMonth, lunar.lDay, hourBranchIdx, yearStem, yearBranch);
+  const daxianForward = getDaxianDirection(yearStem, gender);
+  // 官符（生年博士十二神第12位）：博士起祿存，陽男陰女順行、陰男陽女逆行，順數/逆數11位至官符
+  built.stars["官符"] = daxianForward ? mod(built.stars["祿存"]+11,12) : mod(built.stars["祿存"]-11,12);
+  const qiyun = computeQiyunAge(yy,mo,dd,hh,mm,daxianForward);
+  const daxian = buildDaxian(built.ming, qiyun.roundedAge, yearStem, gender);
+
+  // 反查每個branch上的星曜清單
+  const branchStars = Array.from({length:12},()=>({main:[],lucky:[],sha:[],minor:[]}));
+  Object.entries(built.stars).forEach(([name,b])=>{
+    if(MAIN_STARS.includes(name)) branchStars[b].main.push(name);
+    else if(LUCKY_STARS.includes(name)) branchStars[b].lucky.push(name);
+    else if(SHA_STARS.includes(name)) branchStars[b].sha.push(name);
+    else branchStars[b].minor.push(name);
+  });
+
+  // 本命四化：標記星曜所在宮
+  const natalSihua = SIHUA[yearStem]; // {lu,quan,ke,ji}
+
+  // 十二宮命名（自然命盤，固定）
+  const natalPalaceOf = relabelFromBranch(built.ming, false); // 固定命盤：命宮起，逆時針(branch遞減)排列，此處forward=false代表遞減方向
+
+  // 十二宮干
+  const branchStemArr = Array.from({length:12},(_,b)=>palaceStem(yearStem,b));
+
+  CURRENT = {
+    yy,mo,dd,hh,mm,gender,lunar,yearStem,yearBranch,built,daxian,branchStars,natalSihua,natalPalaceOf,branchStemArr,qiyun
+  };
+
+  let html = `
+  <div class="card">
+    <div class="section-title">大限 · Decade Luck</div>
+    <div class="strip-label">${gender==="M"?"男命":"女命"} · ${daxian.forward?"順行":"逆行"} · ${JU_NAME[built.ju]} · 精確起運約 ${qiyun.wholeYears}歲${qiyun.remMonths>0?qiyun.remMonths+'個月':''}（四捨五入取 ${qiyun.roundedAge} 歲）　點選切換大限</div>
+    <div class="luck-strip" id="daxianStrip">
+      ${daxian.cycles.map((c,i)=>`
+        <div class="luck-cell" data-branch="${c.branchIdx}" data-seq="${i}">
+          <div class="age">${c.ageStart}–${c.ageEnd}歲</div>
+          <div class="gz2">${STEMS[branchStemArr[c.branchIdx]]}${BRANCHES[c.branchIdx]}</div>
+        </div>`).join("")}
+    </div>
+    <div class="strip-label" style="margin-top:10px;">流年 · Yearly Luck　點選切換流年（依目前所選大限的十年區間顯示）</div>
+    <div class="liunian-strip" id="liunianStrip"></div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">命盤 · 十二宮（點選宮位查看詳批，三方四正連線會隨之移動）</div>
+    <div class="chart-outer">
+      <div class="chart-grid" id="chartGrid">
+        <svg id="sanfangSvg"></svg>
+        <div class="center-info" id="centerInfo" style="grid-column:2 / span 2; grid-row:2 / span 2;"></div>
+      </div>
+    </div>
+  </div>
+  `;
+  document.getElementById('results').innerHTML = html;
+
+  buildChartGrid();
+  showDefaultCenter();
+  renderLiunianStrip(daxian.cycles[0]);
+
+  document.querySelectorAll('#daxianStrip .luck-cell').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      document.querySelectorAll('#daxianStrip .luck-cell').forEach(c=>c.classList.remove('active'));
+      el.classList.add('active');
+      const seq = parseInt(el.dataset.seq,10);
+      CURRENT.activeDaxian = daxian.cycles[seq];
+      renderLiunianStrip(daxian.cycles[seq]);
+      buildChartGrid();
+      refreshPalaceLabels();
+      if(CURRENT.selectedBranch!==undefined){
+        const selEl = document.querySelector('.palace[data-branch="'+CURRENT.selectedBranch+'"]');
+        if(selEl) selEl.classList.add('selected');
+        showPalaceDetail(CURRENT.selectedBranch);
+        drawSanfang(CURRENT.selectedBranch);
+      }
+    });
+  });
+  document.querySelector('#daxianStrip .luck-cell').classList.add('active');
+  CURRENT.activeDaxian = daxian.cycles[0];
+  buildChartGrid();
+}
+
+function renderLiunianStrip(daxianCycle){
+  const startYear = CURRENT.yy + daxianCycle.ageStart - (function(){
+    // 出生當年虛歲1歲；以出生西曆年為虛歲1歲起點
+    return 1;
+  })();
+  const el = document.getElementById('liunianStrip');
+  let items=[];
+  for(let i=0;i<10;i++){
+    const age = daxianCycle.ageStart+i;
+    const year = CURRENT.yy + age - 1;
+    const yb = getYearBranch(year);
+    const ys = getYearStem(year);
+    items.push({year, age, branchIdx:yb, stemIdx:ys});
+  }
+  el.innerHTML = items.map((it,i)=>`
+    <div class="liunian-cell" data-branch="${it.branchIdx}" data-idx="${i}">
+      <div class="yr">${it.year}（${it.age}歲）</div>
+      <div class="gz3">${STEMS[it.stemIdx]}${BRANCHES[it.branchIdx]}</div>
+    </div>`).join("");
+  document.querySelectorAll('#liunianStrip .liunian-cell').forEach(c=>{
+    c.addEventListener('click', ()=>{
+      document.querySelectorAll('#liunianStrip .liunian-cell').forEach(x=>x.classList.remove('active'));
+      c.classList.add('active');
+      const idx = parseInt(c.dataset.idx,10);
+      CURRENT.activeLiunian = items[idx];
+      buildChartGrid();
+      refreshPalaceLabels();
+      if(CURRENT.selectedBranch!==undefined){
+        const selEl = document.querySelector('.palace[data-branch="'+CURRENT.selectedBranch+'"]');
+        if(selEl) selEl.classList.add('selected');
+        showPalaceDetail(CURRENT.selectedBranch);
+        drawSanfang(CURRENT.selectedBranch);
+      }
+    });
+  });
+  CURRENT.activeLiunian = null;
+}
+
+/* branch的螢幕格位 (4x4 grid, row/col 1-based) */
+const GRID_POS={
+  5:{row:1,col:1}, 6:{row:1,col:2}, 7:{row:1,col:3}, 8:{row:1,col:4},
+  4:{row:2,col:1},                                    9:{row:2,col:4},
+  3:{row:3,col:1},                                    10:{row:3,col:4},
+  2:{row:4,col:1}, 1:{row:4,col:2}, 0:{row:4,col:3}, 11:{row:4,col:4}
+};
+
+function buildChartGrid(){
+  const grid = document.getElementById('chartGrid');
+  // 先移除舊的palace元素（保留svg與center-info）
+  grid.querySelectorAll('.palace').forEach(e=>e.remove());
+  const {built,branchStars,branchStemArr} = CURRENT;
+  for(let b=0;b<12;b++){
+    const pos = GRID_POS[b];
+    const div = document.createElement('div');
+    div.className='palace';
+    div.style.gridRow = pos.row;
+    div.style.gridColumn = pos.col;
+    div.dataset.branch = b;
+
+    const bs = branchStars[b];
+    const isEmpty = bs.main.length===0;
+    const starsHtml = [];
+    bs.main.forEach(s=> starsHtml.push(starSpan(s,b,'main')));
+    bs.lucky.forEach(s=> starsHtml.push(starSpan(s,b,'lucky')));
+    bs.sha.forEach(s=> starsHtml.push(starSpan(s,b,'sha')));
+    bs.minor.forEach(s=> starsHtml.push(starSpan(s,b,'minor')));
+
+    div.innerHTML = `
+      <span class="branch-tag">${STEMS[branchStemArr[b]]}${BRANCHES[b]}</span>
+      <div class="stars">${starsHtml.join("")}</div>
+      <span class="plabels" data-labels="${b}"></span>
+      ${built.shen===b?'<span class="body-tag">身宮</span>':''}
+    `;
+    div.addEventListener('click', ()=>{
+      document.querySelectorAll('.palace').forEach(p=>p.classList.remove('selected','sanfang'));
+      div.classList.add('selected');
+      CURRENT.selectedBranch = b;
+      showPalaceDetail(b);
+      drawSanfang(b);
+    });
+    grid.appendChild(div);
+  }
+  refreshPalaceLabels();
+}
+
+function starSpan(name,branchIdx,kind){
+  const bright = getBright(name,branchIdx);
+  let cls = kind==='main'?'main': (kind==='lucky'||kind==='sha')?(kind):'minor';
+  const marks=[];
+  if(CURRENT.natalSihua){
+    Object.entries(CURRENT.natalSihua).forEach(([k,starName])=>{
+      if(starName===name) marks.push({tag:k[0].toUpperCase(),src:'本'});
+    });
+  }
+  if(CURRENT.activeDaxian){
+    const dstem = CURRENT.branchStemArr[CURRENT.activeDaxian.branchIdx];
+    const dsihua = SIHUA[dstem];
+    Object.entries(dsihua).forEach(([k,starName])=>{
+      if(starName===name) marks.push({tag:k[0].toUpperCase(),src:'限'});
+    });
+  }
+  if(CURRENT.activeLiunian){
+    const ysihua = SIHUA[CURRENT.activeLiunian.stemIdx];
+    Object.entries(ysihua).forEach(([k,starName])=>{
+      if(starName===name) marks.push({tag:k[0].toUpperCase(),src:'年'});
+    });
+  }
+  // 本命四化依祿權科忌upon分色；大限／流年四化一律以綠色顯示，以資區別
+  const tagCls = m => (m.src==='限'||m.src==='年') ? 'k-dynamic' : (m.tag==='Q'?'k-quan':m.tag==='K'?'k-ke':m.tag==='J'?'k-ji':'');
+  // 四化標記顯示於星名下方
+  const sihuaRow = marks.length ? `<span class="sihua-row">${marks.map(m=>`<span class="sihua-flag ${tagCls(m)}" title="${m.src==='本'?'本命':m.src==='限'?'大限':'流年'}化${sihuaLabel(m.tag)}">${sihuaLabel(m.tag)}</span>`).join("")}</span>` : '';
+  return `<span class="star ${cls}"><span class="star-name">${name}${bright?`<span class="bright">${bright}</span>`:''}</span>${sihuaRow}</span>`;
+}
+function sihuaLabel(t){ return t==='L'?'祿':t==='Q'?'權':t==='K'?'科':'忌'; }
+
+function refreshPalaceLabels(){
+  const {natalPalaceOf, built} = CURRENT;
+  let daxianMap=null, liunianMap=null;
+  if(CURRENT.activeDaxian) daxianMap = relabelFromBranch(CURRENT.activeDaxian.branchIdx, false);
+  if(CURRENT.activeLiunian) liunianMap = relabelFromBranch(CURRENT.activeLiunian.branchIdx, false);
+  document.querySelectorAll('.plabels').forEach(el=>{
+    const b = parseInt(el.dataset.labels,10);
+    let html = `<span class="natal">${natalPalaceOf[b]}</span>`;
+    if(daxianMap) html += `<span class="daxian">大限${daxianMap[b]}</span>`;
+    if(liunianMap) html += `<span class="liunian">流年${liunianMap[b]}</span>`;
+    el.innerHTML = html;
+  });
+}
+
+function showDefaultCenter(){
+  const {yy,mo,dd,hh,mm,gender,lunar,yearStem,yearBranch,built} = CURRENT;
+  document.querySelectorAll('.palace').forEach(p=>p.classList.remove('selected','sanfang'));
+  document.getElementById('sanfangSvg').innerHTML='';
+  CURRENT.selectedBranch=undefined;
+  // 四柱八字（年月日時，由右至左＝陣列反轉呈現於文字時使用CSS方向即可，這裡直接以年月日時排列並用單行反向顯示概念：以文字敘述右到左，故我們將陣列反轉輸出）
+  const yearGZ = STEMS[yearStem]+BRANCHES[yearBranch];
+  // 月柱、日柱、時柱另以簡化方式：使用五虎遁/五鼠遁換算(僅顯示用途)
+  const monthStem = mod(YIN_START_MAP[yearStem] + mod(built.monthPalace-2,12),10);
+  const monthGZ = STEMS[monthStem]+BRANCHES[built.monthPalace];
+  // 日柱：以西曆日期換算（沿用干支紀日：2000-01-01=戊午 起算）
+  const baseUTC = Date.UTC(2000,0,1);
+  const curUTC = Date.UTC(yy,mo-1,dd);
+  const diffDays = Math.round((curUTC-baseUTC)/86400000);
+  const dayStem = mod(4+diffDays,10), dayBranch = mod(6+diffDays,12);
+  const dayGZ = STEMS[dayStem]+BRANCHES[dayBranch];
+  const hourBranchIdx = hourToBranch(hh);
+  const ziStartMap={0:0,5:0,1:2,6:2,2:4,7:4,3:6,8:6,4:8,9:8};
+  const hourStem = mod(ziStartMap[dayStem]+hourBranchIdx,10);
+  const hourGZ = STEMS[hourStem]+BRANCHES[hourBranchIdx];
+  const baziRightToLeft = [hourGZ,dayGZ,monthGZ,yearGZ].join("　"); // 時日月年＝由右至左顯示年月日時
+  const today = new Date();
+  const age = today.getFullYear()-yy + 1; // 虛歲
+
+  document.getElementById('centerInfo').innerHTML = `
+    <div class="default">
+      <b>${yy}年${mo}月${dd}日 ${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}</b>（西曆）／${gender==='M'?'男命':'女命'}<br>
+      農曆 ${lunar.lYear}年${lunar.isLeap?'閏':''}${lunar.lMonth}月${lunar.lDay}日<br>
+      <div class="bazi-line">${baziRightToLeft}</div>
+      （八字四柱由右至左：年柱・月柱・日柱・時柱）<br>
+      現年 ${age} 歲（虛歲）<br>
+      <span style="color:#8a7f68;">請點選任一宮位查看詳細解釋</span>
+    </div>
+  `;
+}
+
+/* 三方四正：本宮、對宮(+6)、三合宮(+4、+8) */
+function sanfangBranches(b){
+  return [b, mod(b+6,12), mod(b+4,12), mod(b+8,12)];
+}
+function drawSanfang(b){
+  document.querySelectorAll('.palace').forEach(p=>p.classList.remove('sanfang'));
+  const list = sanfangBranches(b);
+  list.forEach(x=>{
+    const el = document.querySelector(`.palace[data-branch="${x}"]`);
+    if(el) el.classList.add('sanfang');
+  });
+  const svg = document.getElementById('sanfangSvg');
+  const grid = document.getElementById('chartGrid');
+  const gRect = grid.getBoundingClientRect();
+  svg.setAttribute('viewBox',`0 0 ${gRect.width} ${gRect.height}`);
+  svg.innerHTML='';
+  const centers = list.map(x=>{
+    const el = document.querySelector(`.palace[data-branch="${x}"]`);
+    const r = el.getBoundingClientRect();
+    return {x: r.left-gRect.left+r.width/2, y: r.top-gRect.top+r.height/2};
+  });
+  const [c0,c1,c2,c3] = centers;
+  const pairs=[[c0,c1],[c0,c2],[c0,c3],[c2,c3]];
+  pairs.forEach(([p1,p2])=>{
+    const line=document.createElementNS('http://www.w3.org/2000/svg','line');
+    line.setAttribute('x1',p1.x); line.setAttribute('y1',p1.y);
+    line.setAttribute('x2',p2.x); line.setAttribute('y2',p2.y);
+    svg.appendChild(line);
+  });
+}
+
+/* ===================== 宮位解釋生成引擎 ===================== */
+function getPalaceContext(branchIdx){
+  const {branchStars} = CURRENT;
+  let bs = branchStars[branchIdx];
+  let borrowed=false, borrowFrom=null;
+  if(bs.main.length===0){
+    borrowed=true;
+    borrowFrom = mod(branchIdx+6,12);
+    const oppo = branchStars[borrowFrom];
+    bs = {main:oppo.main, lucky:bs.lucky, sha:bs.sha, minor:bs.minor};
+  }
+  return {...bs, borrowed, borrowFrom};
+}
+
+function strengthScore(mainStars,branchIdx){
+  if(mainStars.length===0) return 1;
+  let sum=0,n=0;
+  mainStars.forEach(s=>{
+    const t = BRIGHT_TABLE[s];
+    if(t){ sum+=t[branchIdx]; n++; }
+  });
+  return n? sum/n : 1.5;
+}
+
+function palaceIntro(branchIdx){
+  const ctx = getPalaceContext(branchIdx);
+  const label = CURRENT.natalPalaceOf[branchIdx];
+  const mainNames = ctx.main;
+  const score = strengthScore(mainNames, ctx.borrowed?ctx.borrowFrom:branchIdx);
+  let strengthWord = score>=2.7?"廟旺有力":score>=1.8?"力量中平":"較為平弱";
+  const shaCount = ctx.sha.length;
+  const luckyCount = ctx.lucky.length + (ctx.minor.includes('祿存')?1:0);
+  return {ctx,label,mainNames,score,strengthWord,shaCount,luckyCount};
+}
+
+function combineTraits(names,dict){
+  if(names.length===0) return "";
+  return names.map(n=>dict[n]).filter(Boolean).join("；");
+}
+
+const PALACE_WRITERS = {
+  "命宮": (p)=>{
+    let out=`【個性與資質】命宮${p.ctx.borrowed?'本身無主星坐守，需借對宮（'+PALACE_TYPES[0]+'之對宮）星曜約六成力量來論斷':'主星為'+p.mainNames.join('、')};整體氣勢${p.strengthWord}。`;
+    if(p.mainNames.length){
+      out += combineTraits(p.mainNames,STAR_TRAIT) + "。";
+    }
+    if(p.luckyCount>=2) out+="命宮會吉星較多，先天資質佳、貴人運也較旺，做事容易得到助力、心性也較開朗大方。";
+    else if(p.luckyCount===1) out+="命宮略有吉星扶持，性格中帶有一分穩定的支持力量。";
+    if(p.shaCount>=2) out+="惟命宮煞星偏重，個性上容易急躁衝動、鑽牛角尖或疑心較重，情緒起伏較大時容易與人結怨，建議修身養性、凡事三思而後行，遇事多與人商量，避免因一時衝動而壞事。";
+    else if(p.shaCount===1) out+="命宮帶有一顆煞星，個性中會有稍微剛硬急躁的一面，需留意言語與情緒管理，避免因小失大。";
+    else out+="命宮煞星不重，個性上相對圓融平和，不易因衝動而壞事。";
+    if(p.score<1.5 && p.mainNames.length) out+="惟主星失輝（落陷），個性中較容易出現優柔寡斷、缺乏自信或理想與現實落差較大的傾向，須靠後天努力與修養來彌補先天不足。";
+    return out;
+  },
+  "兄弟宮": (p)=>{
+    let out=`【兄弟手足與母親緣分】此宮主`+(p.ctx.borrowed?'借對宮星曜參看':'坐'+p.mainNames.join('、'))+`，${p.strengthWord}。`;
+    if(p.mainNames.length) out+=combineTraits(p.mainNames,STAR_TRAIT)+"，投射於手足與母親緣分，";
+    if(p.score>=2.5) out+="手足情誼深厚、能力也較出眾，彼此關係緊密，遇事願意互相扶持、有難同當，與母親的緣分亦較深厚融洽。";
+    else if(p.score>=1.5) out+="手足相處平順，各自發展、聚少離多，關係不算特別緊密但也無明顯衝突，與母親緣分屬普通。";
+    else out+="手足緣分較為淡薄，彼此個性或想法差異較大，年長後各自獨立發展，助力有限；與母親之間也需要多一分耐心經營感情。";
+    if(p.shaCount>=2) out+="煞星較重，手足間容易因財務、立場或言語衝突而生嫌隙，建議凡事以和為貴，避免金錢往來過於頻繁。";
+    if(p.luckyCount>=2) out+="吉星扶持下，手足或同輩之間彼此扶持、互助力量明顯，是重要的人生後援。";
+    return out;
+  },
+  "夫妻宮": (p)=>{
+    let out=`【感情婚姻】此宮${p.ctx.borrowed?'無主星，借對宮星曜約六成力量參看':'坐'+p.mainNames.join('、')}，${p.strengthWord}。`;
+    if(p.mainNames.length) out+="所投射的對象特質與感情態度：" + combineTraits(p.mainNames,STAR_TRAIT) + "。";
+    if(p.score>=2.5) out+="感情運勢相對穩定順遂，渴望的另一半通常條件不錯、性格相合，感情發展較為水到渠成，適合順其自然、緣分成熟時婚配，早婚亦無妨。";
+    else if(p.score>=1.5) out+="感情發展較平順但也平淡，需要用心經營才能長久，對另一半的要求也較務實中庸，晚婚（約而立之後）較能減少波折、增加穩定度。";
+    else out+="感情路上較容易起伏波折，理想與現實容易有落差，對另一半條件的要求偏高或不易滿足，建議晚婚為宜，交往初期宜多觀察磨合，切忌閃婚。";
+    if(p.shaCount>=2) out+="夫妻宮煞星偏重，感情中容易遇到爭執、猜疑、聚少離多或第三者介入等狀況，經營感情需要更多耐心與包容，晚婚或先以穩固自身事業基礎為宜，可減少感情波折對人生的衝擊。";
+    else if(p.shaCount===1) out+="夫妻宮帶有一顆煞星，感情中偶有摩擦考驗，但只要用心溝通仍可化解。";
+    if(p.luckyCount>=2) out+="吉星同會，對另一半的要求容易被滿足，配偶多半能給予實質或精神上的扶持，是彼此人生的重要貴人。";
+    return out;
+  },
+  "子女宮": (p)=>{
+    let out=`【子女／晚輩緣分】此宮${p.ctx.borrowed?'借對宮參看':'坐'+p.mainNames.join('、')}，${p.strengthWord}。`;
+    if(p.mainNames.length) out+="投射子女或晚輩、下屬的性格特質：" + combineTraits(p.mainNames,STAR_TRAIT) + "。";
+    if(p.score>=2.5) out+="與子女或晚輩的緣分深厚，子女多半聰穎懂事、成就不俗，彼此互動良好，晚年也較能得到子女的孝順與扶持。";
+    else if(p.score>=1.5) out+="與子女緣分平順，教養過程平穩，彼此關係不算特別緊密但也和睦。";
+    else out+="與子女或晚輩的緣分較為淡薄或需要更多耐心經營，教養過程可能較費心，建議多以溝通代替權威，避免關係疏離。";
+    if(p.shaCount>=2) out+="煞星較重，子女或晚輩個性較叛逆倔強，教養上宜多用引導代替責罵，避免關係緊張。";
+    return out;
+  },
+  "財帛宮": (p)=>{
+    let out=`【財運】此宮${p.ctx.borrowed?'無主星，借對宮參看六成力量':'坐'+p.mainNames.join('、')}，${p.strengthWord}。`;
+    if(p.mainNames.length) out+="財運性質與賺錢方式傾向：" + combineTraits(p.mainNames,STAR_TRAIT) + "。";
+    if(p.score>=2.5) out+="正財運勢旺盛，賺錢能力強、財源較為穩定廣進，適合憑專業、正職收入或穩健投資累積財富，一生財運中上，衣食無虞。";
+    else if(p.score>=1.5) out+="財運中等平穩，收入與支出大致平衡，需要按部就班、穩紮穩打才能累積財富，偏財機會不多，不宜投機躁進。";
+    else out+="財運起伏較大，賺錢過程較為辛苦，容易財來財去、不易守財，建議量入為出、避免高風險投資或借貸擔保，宜以穩健儲蓄為主。";
+    if(p.ctx.minor.includes('祿存')) out+="財帛宮見祿存，主財源穩定、細水長流，一生不缺衣食，惟性格上也較為保守謹慎、不易大富大貴。";
+    if(p.shaCount>=2) out+="煞星偏重，財運起伏加劇，偏財機會雖可能出現但風險亦高，不宜貪圖僥倖，投資理財務必謹慎評估。";
+    else if(p.luckyCount>=2) out+="吉星扶持，正財偏財皆有機會，貴人相助下財路較為順暢。";
+    return out;
+  },
+  "疾厄宮": (p)=>{
+    let out=`【健康狀況】此宮${p.ctx.borrowed?'借對宮參看':'坐'+p.mainNames.join('、')}，${p.strengthWord}。`;
+    const healthMap={"紫微":"腸胃、脾臟","天機":"肝膽、神經系統","太陽":"心臟、血壓、眼睛","武曲":"肺部、呼吸系統、筋骨","天同":"內分泌、泌尿系統","廉貞":"血液循環、心血管","天府":"腸胃、消化系統","太陰":"婦科、腎臟、內分泌","貪狼":"肝腎、生殖泌尿系統","巨門":"腸胃、口腔牙齒","天相":"泌尿系統、皮膚","天梁":"腸胃、呼吸系統","七殺":"筋骨、外傷、呼吸系統","破軍":"腎臟、泌尿生殖系統"};
+    if(p.mainNames.length){
+      const parts = p.mainNames.map(n=>healthMap[n]).filter(Boolean);
+      if(parts.length) out+=`體質上宜特別留意${parts.join("、")}方面的保養。`;
+    }
+    if(p.score<1.5 && p.mainNames.length) out+="主星落陷，體質先天較弱，宜提早養成規律作息、均衡飲食與適度運動的習慣，並定期健康檢查以防微杜漸。";
+    else if(p.score>=2.5) out+="主星廟旺有力，先天體質較佳，只要維持正常作息與飲食，健康運勢大致平順無虞。";
+    if(p.shaCount>=2) out+="煞星較重，需留意突發意外、外傷或慢性疾病的侵擾，建議凡事謹慎、避免高風險活動，並保持警覺、及早就醫處理小毛病，以免拖成大病。";
+    else if(p.shaCount===1) out+="帶有一顆煞星，健康上偶有小狀況，留意即可，無需過度擔憂。";
+    if(p.luckyCount>=1) out+="吉星同會，即使偶有病痛也多能遇良醫貴人相助，化險為夷、逢凶化吉。";
+    return out;
+  },
+  "遷移宮": (p)=>{
+    let out=`【外出運與人際際遇】此宮${p.ctx.borrowed?'借對宮參看':'坐'+p.mainNames.join('、')}，${p.strengthWord}。`;
+    if(p.mainNames.length) out+="在外發展的性格傾向與際遇：" + combineTraits(p.mainNames,STAR_TRAIT) + "。";
+    if(p.score>=2.5) out+="外出運勢佳，適合離鄉背井、出外打拚或往外地、海外發展，在外容易得到貴人賞識與機會，格局也比留在原地更為開闊。";
+    else if(p.score>=1.5) out+="外出運勢平順，出外發展與留在原地機會相當，可視個人生涯規劃彈性選擇，出遠門大致平安順利。";
+    else out+="外出運勢較弱，出門在外容易諸事不順、人地生疏或遭遇小人算計，建議近期避免貿然遠行或异地投資，凡事多加防範、行事低調為宜。";
+    if(p.luckyCount>=2) out+="吉星會照，在外貴人運旺，容易得到長輩、上位者或陌生人相助，出外發展相對順利平安。";
+    if(p.shaCount>=2) out+="煞星偏重，在外容易遭遇小人是非、口舌糾紛或意外波折，出門在外宜謹言慎行、避免涉入不必要的紛爭與陌生人的邀約。";
+    return out;
+  },
+  "交友宮": (p)=>{
+    let out=`【交友僕役】此宮${p.ctx.borrowed?'借對宮參看':'坐'+p.mainNames.join('、')}，${p.strengthWord}。`;
+    if(p.mainNames.length) out+="所交往朋友、部屬的性質傾向：" + combineTraits(p.mainNames,STAR_TRAIT) + "。";
+    if(p.score>=2.5) out+="朋友或部屬多半能力出眾、品行端正，彼此互相扶持、有情有義，是人生路上重要的助力來源，適合廣結善緣、多與人合作。";
+    else if(p.score>=1.5) out+="朋友關係平順普通，泛泛之交居多，助力有限但也無明顯損害，交友宜求質不求量。";
+    else out+="朋友運勢欠佳，容易遇到能力不足、心術不正或表面熱絡卻缺乏誠意的朋友，甚至因朋友之事惹上麻煩或破財，建議謹慎交友、避免過度信任或金錢往來，選擇性地投入精力經營真正值得信賴的情誼。";
+    if(p.shaCount>=2) out+="煞星偏重，需慎防遭朋友拖累、背叛或以怨報德的情況，凡事宜留一手、避免作保或借貸給朋友。";
+    return out;
+  },
+  "官祿宮": (p)=>{
+    let out=`【事業、考運與官運】此宮${p.ctx.borrowed?'借對宮參看':'坐'+p.mainNames.join('、')}，${p.strengthWord}。`;
+    const careerMap={"紫微":"適合擔任主管、領導或需要統御決策的職位","天機":"適合企劃、分析、顧問、資訊科技等需動腦的工作","太陽":"適合公職、教育、傳播或需要拋頭露面、服務大眾的工作","武曲":"適合財務、金融、軍警或需要果決執行力的工作","天同":"適合服務業、餐飲、休閒或穩定性質的工作","廉貞":"適合業務、法務、公關或需要交際手腕的工作","天府":"適合管理、行政、金融或需要統籌調度的工作","太陰":"適合房地產、財務、藝術或較靜態細膩的工作","貪狼":"適合業務、演藝、公關或多元發展的工作","巨門":"適合教師、律師、業務、媒體等靠口才專業的工作","天相":"適合幕僚、助理、公關協調或服務性質的工作","天梁":"適合顧問、監察、醫療、宗教或需要原則與耐心的工作","七殺":"適合開創性、挑戰性強、需要獨立決斷的工作，如創業或業務開拓","破軍":"適合變動性大、需要開創與冒險精神的工作，如創業或業務先鋒"};
+    if(p.mainNames.length){
+      out += p.mainNames.map(n=>careerMap[n]).filter(Boolean).join("；") + "。";
+    }
+    if(p.score>=2.5) out+="事業運勢旺盛，容易得到長官賞識提拔、升遷機會多，讀書考試運也較佳，臨場容易超常發揮，適合積極把握進修、考證或升遷的機會，官運亦較亨通。";
+    else if(p.score>=1.5) out+="事業運勢平穩，按部就班努力便能穩定發展，考試運中等，需靠平時累積實力而非臨場運氣。";
+    else out+="事業發展較為辛苦坎坷，容易遇到工作變動、上司要求嚴苛或懷才不遇的情況，考試運也偏弱，臨場容易緊張失常，建議提早規劃、扎實準備，避免臨時抱佛腳。";
+    if(p.ctx.lucky.some(s=>['文昌','文曲'].includes(s))) out+="會文昌、文曲吉星，主學業聰穎、考運科名俱佳，利於考試升學、證照晉升。";
+    if(p.ctx.lucky.some(s=>['天魁','天鉞'].includes(s))) out+="會天魁天鉞貴人星，主容易得到長官提攜、貴人相助，仕途或職場發展較為順遂。";
+    if(p.shaCount>=2) out+="煞星偏重，事業路上容易遭遇小人扯後腿、競爭壓力大或工作變動頻繁，建議行事低調、實力為先，避免與上司同事正面衝突。";
+    return out;
+  },
+  "田宅宮": (p)=>{
+    let out=`【家世背景與置產運】此宮${p.ctx.borrowed?'借對宮參看':'坐'+p.mainNames.join('、')}，${p.strengthWord}。`;
+    if(p.mainNames.length) out+="所投射的家世根基與不動產運勢傾向：" + combineTraits(p.mainNames,STAR_TRAIT) + "。";
+    if(p.score>=2.5) out+="家世背景較為殷實，祖產助力明顯或成長環境穩定優渥，本身也適合置產，購入不動產後多能保值增值，是累積資產的良好途徑，一生置產運佳。";
+    else if(p.score>=1.5) out+="家世背景普通，白手起家的成分較高，置產運中等，需靠自身努力儲蓄才能購置不動產，時機宜謹慎評估。";
+    else out+="家世背景較為平凡甚至祖業無助力，置產運勢偏弱，購入不動產容易遇到糾紛、貶值或資金卡關等狀況，建議置產前多方評估、量力而為，不宜躁進舉債購屋。";
+    if(p.shaCount>=2) out+="煞星偏重，置產過程容易遇到糾紛波折，或家宅不安寧、搬遷頻繁，購屋置產宜格外謹慎、避免倉促決定。";
+    if(p.luckyCount>=2) out+="吉星扶持，家運興旺、居家和樂，置產過程也較順利，容易受到家人或貴人資助。";
+    return out;
+  },
+  "福德宮": (p)=>{
+    let out=`【精神狀態與福報】此宮${p.ctx.borrowed?'借對宮參看':'坐'+p.mainNames.join('、')}，${p.strengthWord}。`;
+    if(p.mainNames.length) out+="反映出的精神性格與內心追求：" + combineTraits(p.mainNames,STAR_TRAIT) + "。";
+    if(p.score>=2.5) out+="精神生活富足安穩，性格較為樂觀開朗、懂得享受生活與自我調節，過去累積的福報較深厚，一生較能逢凶化吉、心境平和知足。";
+    else if(p.score>=1.5) out+="精神狀態大致平穩，偶有煩憂但不至於長期困擾，懂得適度調適便能維持身心平衡。";
+    else out+="精神壓力較大，容易多思多慮、鑽牛角尖或難以放鬆，內心福報根基稍嫌薄弱，建議培養信仰、靜坐冥想或規律運動等方式修身養性，多行善積德以厚植福報，避免長期陷入負面情緒。";
+    if(p.shaCount>=2) out+="煞星偏重，容易因思慮過度而影響睡眠品質與身心健康，建議學習放下執念、適度紓壓，必要時尋求專業協助。";
+    if(p.luckyCount>=2) out+="吉星扶持，心性豁達、貴人運佳，即使遇到挫折也能較快調適心情、重新出發。";
+    return out;
+  },
+  "父母宮": (p)=>{
+    let out=`【父母緣分與家境】此宮${p.ctx.borrowed?'借對宮參看':'坐'+p.mainNames.join('、')}，${p.strengthWord}。`;
+    if(p.mainNames.length) out+="投射父母性格及彼此緣分：" + combineTraits(p.mainNames,STAR_TRAIT) + "。";
+    if(p.score>=2.5) out+="與父母緣分深厚、家境相對優渥穩定，父母多半能給予實質的栽培與精神支持，是人生重要的助力與依靠，親子關係融洽和睦。";
+    else if(p.score>=1.5) out+="與父母緣分平順普通，家境中等，成長過程大致平穩，親子相處和睦但不算特別緊密。";
+    else out+="與父母緣分較為淡薄或家境相對辛苦，成長過程可能較早獨立自主，親子間也可能因觀念差異而有摩擦，建議多一分包容體諒，主動維繫親情。";
+    if(p.shaCount>=2) out+="煞星偏重，與父母間容易因觀念不合而生摩擔，或幼年家運起伏較大，建議以溝通化解代溝，避免累積心結。";
+    return out;
+  }
+};
+function paragraphize(text){
+  return text.split(/(?<=。)/).filter(s=>s.trim()).map(s=>`<p>${s}</p>`).join("");
+}
+
+function showPalaceDetail(branchIdx){
+  const p = palaceIntro(branchIdx);
+  const writer = PALACE_WRITERS[p.label];
+  const bodyText = writer ? writer(p) : "";
+  const allStarsDisplay = [...p.mainNames, ...p.ctx.lucky, ...p.ctx.sha, ...p.ctx.minor];
+  const daxianLabel = CURRENT.activeDaxian ? relabelFromBranch(CURRENT.activeDaxian.branchIdx,false)[branchIdx] : null;
+  const liunianLabel = CURRENT.activeLiunian ? relabelFromBranch(CURRENT.activeLiunian.branchIdx,false)[branchIdx] : null;
+
+  // 綜合六吉六煞及小星逐星解析（參考各家對星曜組合之論斷方式，改寫為白話綜合解釋）
+  let auxNote = "";
+  const luckyHere = p.ctx.lucky.filter(s=>LUCKY_TRAIT[s]);
+  const shaHere = p.ctx.sha.filter(s=>SHA_TRAIT[s]);
+  const minorHere = p.ctx.minor.filter(s=>MINOR_TRAIT[s]);
+  if(luckyHere.length) auxNote += `<p>【六吉星】${luckyHere.map(s=>`${s}－${LUCKY_TRAIT[s]}`).join("；")}。</p>`;
+  if(shaHere.length) auxNote += `<p>【六煞星】${shaHere.map(s=>`${s}－${SHA_TRAIT[s]}`).join("；")}。</p>`;
+  if(minorHere.length) auxNote += `<p>【其他小星】${minorHere.map(s=>`${s}－${MINOR_TRAIT[s]}`).join("；")}。</p>`;
+
+  let dynamicNote = "";
+  if(CURRENT.activeDaxian){
+    const dstem = CURRENT.branchStemArr[CURRENT.activeDaxian.branchIdx];
+    const dsihua = SIHUA[dstem];
+    const hits = Object.entries(dsihua).filter(([k,name])=> allStarsDisplay.includes(name));
+    if(hits.length){
+      dynamicNote += `<p>【大限四化】此宮於本大限（${CURRENT.activeDaxian.ageStart}–${CURRENT.activeDaxian.ageEnd}歲）中：` +
+        hits.map(([k,name])=>`${name}化${sihuaLabel(k[0].toUpperCase())}`).join("、") +
+        `，此十年間本宮相關運勢因此${hits.some(h=>h[0]==='ji')?'需留意波折起伏':'較本命更為活躍'}。</p>`;
+    }
+  }
+  if(CURRENT.activeLiunian){
+    const ysihua = SIHUA[CURRENT.activeLiunian.stemIdx];
+    const hits = Object.entries(ysihua).filter(([k,name])=> allStarsDisplay.includes(name));
+    if(hits.length){
+      dynamicNote += `<p>【流年四化】${CURRENT.activeLiunian.year}年（${CURRENT.activeLiunian.age}歲）：` +
+        hits.map(([k,name])=>`${name}化${sihuaLabel(k[0].toUpperCase())}`).join("、") +
+        `，本年此宮相關事項${hits.some(h=>h[0]==='ji')?'較易遇阻，宜謹慎因應':'運勢加分，可積極把握'}。</p>`;
+    }
+  }
+
+  document.getElementById('centerInfo').innerHTML = `
+    <div class="detail">
+      <h4>${p.label}${p.ctx.borrowed?'（空宮借對宮）':''}</h4>
+      <div class="meta">
+        本命：${p.label}　${daxianLabel?`｜大限：${daxianLabel}`:''}　${liunianLabel?`｜流年：${liunianLabel}`:''}<br>
+        星曜：${allStarsDisplay.length? allStarsDisplay.join('、'):'（無星曜，借對宮參看）'}
+      </div>
+      ${paragraphize(bodyText)}
+      ${auxNote}
+      ${dynamicNote}
+    </div>
+  `;
+}
+
+/* ===================== 事件綁定 ===================== */
+document.getElementById('genM').addEventListener('click', function(){
+  document.getElementById('genM').classList.add('active');
+  document.getElementById('genF').classList.remove('active');
+});
+document.getElementById('genF').addEventListener('click', function(){
+  document.getElementById('genF').classList.add('active');
+  document.getElementById('genM').classList.remove('active');
+});
+(function initTimeSelects(){
+  const hourSel = document.getElementById('fHour');
+  const minSel = document.getElementById('fMinute');
+  for(let h=0; h<24; h++){
+    const opt = document.createElement('option');
+    opt.value = String(h).padStart(2,'0');
+    opt.textContent = String(h).padStart(2,'0') + '時';
+    if(h===6) opt.selected = true;
+    hourSel.appendChild(opt);
+  }
+  for(let m=0; m<60; m++){
+    const opt = document.createElement('option');
+    opt.value = String(m).padStart(2,'0');
+    opt.textContent = String(m).padStart(2,'0') + '分';
+    if(m===0) opt.selected = true;
+    minSel.appendChild(opt);
+  }
+})();
+document.getElementById('calcBtn').addEventListener('click', renderChart);
+window.addEventListener('resize', ()=>{ if(CURRENT && CURRENT.selectedBranch!==undefined) drawSanfang(CURRENT.selectedBranch); });
+
+renderChart();
+setTimeout(()=>{ document.querySelector('.palace[data-branch="'+CURRENT.built.ming+'"]').click(); }, 50);
+</script>
+</body>
+</html>
